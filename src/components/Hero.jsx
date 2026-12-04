@@ -1,0 +1,436 @@
+import { useRef, useState } from "react";
+import {
+  ArrowRight,
+  Download,
+  CheckCircle2,
+  MapPin,
+  GraduationCap,
+  TrendingUp,
+} from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
+import { portfolioData } from "../data/portfolioData";
+import { EASE_OUT_QUART, SPRING_TAB } from "../lib/motionTokens";
+import {
+  MagneticAction,
+  SplitWordReveal,
+  TiltSpotlightCard,
+} from "./MotionEffects";
+
+gsap.registerPlugin(ScrollTrigger, useGSAP);
+
+const kpiTabs = [
+  {
+    id: "sla",
+    label: "SLA Health",
+    headline: "99.2%",
+    delta: "+12.8% vs baseline",
+    subtitle: "Regional On-Time Delivery & SLA Adherence",
+    bars: [
+      { period: "Q1", val: 86, display: "86%" },
+      { period: "Q2", val: 92, display: "92%" },
+      { period: "Q3", val: 97, display: "97%" },
+      { period: "Q4", val: 99, display: "99.2%" },
+    ],
+    barColor: "bg-gradient-to-t from-amber-500 to-yellow-300",
+    badgeClass: "bg-emerald-50 text-emerald-700 border-emerald-200",
+  },
+  {
+    id: "cost",
+    label: "Cost Savings",
+    headline: "₹1.4 Cr",
+    delta: "-21% unit cost",
+    subtitle: "Annualized Vendor & Overhead Savings",
+    bars: [
+      { period: "Q1", val: 38, display: "₹0.2Cr" },
+      { period: "Q2", val: 62, display: "₹0.5Cr" },
+      { period: "Q3", val: 84, display: "₹1.0Cr" },
+      { period: "Q4", val: 100, display: "₹1.4Cr" },
+    ],
+    barColor: "bg-gradient-to-t from-emerald-500 to-teal-400",
+    badgeClass: "bg-emerald-50 text-emerald-700 border-emerald-200",
+  },
+  {
+    id: "team",
+    label: "Team Ramp-Up",
+    headline: "11 Days",
+    delta: "60% faster onboarding",
+    subtitle: "Time-to-Productivity Across 45+ Floor Staff",
+    bars: [
+      { period: "Before", val: 95, display: "28d" },
+      { period: "Pilot", val: 72, display: "19d" },
+      { period: "Rollout", val: 52, display: "14d" },
+      { period: "Current", val: 39, display: "11d" },
+    ],
+    barColor: "bg-gradient-to-t from-orange-500 to-amber-300",
+    badgeClass: "bg-amber-50 text-amber-800 border-amber-200",
+  },
+];
+
+export default function Hero({ ready = true }) {
+  const { personal } = portfolioData;
+  const [activeTab, setActiveTab] = useState(0);
+  const current = kpiTabs[activeTab];
+  const heroRef = useRef(null);
+  const orbitRef = useRef(null);
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+
+      mm.add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
+        // Multi-speed scroll parallax across hero layers
+        gsap.to(".hero-parallax-text", {
+          yPercent: -8,
+          ease: "none",
+          scrollTrigger: {
+            trigger: heroRef.current,
+            start: "top top",
+            end: "bottom top",
+            scrub: 0.7,
+          },
+        });
+
+        gsap.to(".hero-parallax-card", {
+          yPercent: -14,
+          ease: "none",
+          scrollTrigger: {
+            trigger: heroRef.current,
+            start: "top top",
+            end: "bottom top",
+            scrub: 0.7,
+          },
+        });
+
+        gsap.to(".hero-orbit-svg", {
+          rotation: 36,
+          yPercent: 18,
+          ease: "none",
+          scrollTrigger: {
+            trigger: heroRef.current,
+            start: "top top",
+            end: "bottom top",
+            scrub: 0.9,
+          },
+        });
+      });
+    },
+    { scope: heroRef }
+  );
+
+  const handleHeroPointer = (e) => {
+    if (!orbitRef.current) return;
+    if (window.matchMedia("(pointer: coarse), (prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+    const rect = e.currentTarget.getBoundingClientRect();
+    const dx = ((e.clientX - rect.left) / rect.width - 0.5) * 26;
+    const dy = ((e.clientY - rect.top) / rect.height - 0.5) * 20;
+    orbitRef.current.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
+  };
+
+  return (
+    <section
+      id="top"
+      ref={heroRef}
+      onMouseMove={handleHeroPointer}
+      className="sunlit-hero-bg relative overflow-x-clip pt-24 pb-12 sm:pt-28 sm:pb-14 px-4 sm:px-6 border-b border-amber-200/50"
+    >
+      {/* Layered Architectural SVG Depth */}
+      <div
+        ref={orbitRef}
+        aria-hidden="true"
+        style={{ transition: "transform 450ms cubic-bezier(0.22, 1, 0.36, 1)" }}
+        className="pointer-events-none absolute -top-24 -right-24 sm:right-6 h-[28.75rem] w-[28.75rem] opacity-65"
+      >
+        <svg viewBox="0 0 400 400" className="hero-orbit-svg h-full w-full">
+          <defs>
+            <linearGradient id="orbitGold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#facc15" stopOpacity="0.45" />
+              <stop offset="50%" stopColor="#f59e0b" stopOpacity="0.25" />
+              <stop offset="100%" stopColor="#10b981" stopOpacity="0.35" />
+            </linearGradient>
+          </defs>
+          <circle
+            cx="200"
+            cy="200"
+            r="172"
+            fill="none"
+            stroke="url(#orbitGold)"
+            strokeWidth="1.2"
+            strokeDasharray="6 8"
+          />
+          <circle
+            cx="200"
+            cy="200"
+            r="122"
+            fill="none"
+            stroke="rgba(245, 158, 11, 0.22)"
+            strokeWidth="1"
+          />
+          <circle cx="372" cy="200" r="4" fill="#f59e0b" />
+          <circle cx="94" cy="139" r="3.5" fill="#10b981" />
+        </svg>
+      </div>
+
+      <div className="relative z-10 mx-auto max-w-6xl">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          {/* Left Column: Cinematic Word-by-Word Typography & Magnetic CTAs */}
+          <div className="hero-parallax-text lg:col-span-7 space-y-5">
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
+              transition={{ duration: 0.45, ease: EASE_OUT_QUART }}
+              className="inline-flex items-center gap-2.5 rounded-full border border-emerald-200 bg-emerald-50/90 px-3.5 py-1.5 text-xs font-semibold text-emerald-700"
+            >
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+              </span>
+              <span>{personal.availability}</span>
+            </motion.div>
+
+            <div className="space-y-3">
+              <motion.p
+                initial={{ opacity: 0, x: -12 }}
+                animate={ready ? { opacity: 1, x: 0 } : { opacity: 0, x: -12 }}
+                transition={{ duration: 0.45, delay: 0.06, ease: EASE_OUT_QUART }}
+                className="text-xs font-bold uppercase tracking-[0.16em] text-amber-700"
+              >
+                {personal.taglineBadge}
+              </motion.p>
+              <h1 className="font-heading text-4xl sm:text-5xl lg:text-[3.4rem] font-extrabold tracking-tight leading-[1.08] text-slate-900">
+                <SplitWordReveal
+                  text={personal.heroHeadlineStart}
+                  accentText={personal.heroHeadlineAccent}
+                  accentClassName="animated-gradient-text bg-gradient-to-r from-amber-500 via-orange-500 to-emerald-600 bg-clip-text text-transparent"
+                  ready={ready}
+                />
+              </h1>
+            </div>
+
+            <motion.p
+              initial={{ opacity: 0, y: 14 }}
+              animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
+              transition={{ duration: 0.5, delay: 0.28, ease: EASE_OUT_QUART }}
+              className="max-w-xl text-base sm:text-lg text-slate-600 leading-relaxed"
+            >
+              {personal.heroSubheadline}
+            </motion.p>
+
+            {/* Primary Magnetic Actions */}
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
+              transition={{ duration: 0.5, delay: 0.34, ease: EASE_OUT_QUART }}
+              className="flex flex-wrap items-center gap-3.5 pt-1"
+            >
+              <MagneticAction
+                href="#work"
+                className="group inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-yellow-400 to-amber-500 px-6 py-3.5 text-sm sm:text-base font-bold text-slate-950 shadow-md shadow-amber-400/30 hover:brightness-105"
+              >
+                <span className="relative z-10">View Key Initiatives</span>
+                <ArrowRight className="relative z-10 h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </MagneticAction>
+
+              <MagneticAction
+                href={personal.resumeUrl}
+                strength={0.18}
+                className="inline-flex items-center gap-2 rounded-xl border border-stone-200 bg-white px-6 py-3.5 text-sm sm:text-base font-semibold text-slate-800 shadow-xs hover:border-amber-300 hover:bg-amber-50/50"
+              >
+                <Download className="relative z-10 h-4 w-4 text-emerald-600" />
+                <span className="relative z-10">Request Resume</span>
+              </MagneticAction>
+            </motion.div>
+
+            {/* Bright KPI Strip with Staggered Clip Reveal */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+              {personal.stats.map((stat, idx) => {
+                const topColors = [
+                  "border-t-yellow-400",
+                  "border-t-emerald-500",
+                  "border-t-amber-500",
+                  "border-t-sky-500",
+                ];
+                return (
+                  <motion.div
+                    key={stat.label}
+                    initial={{ opacity: 0, y: 16, clipPath: "inset(0 0 100% 0)" }}
+                    animate={
+                      ready
+                        ? { opacity: 1, y: 0, clipPath: "inset(0 0 0% 0)" }
+                        : { opacity: 0, y: 16, clipPath: "inset(0 0 100% 0)" }
+                    }
+                    transition={{
+                      duration: 0.5,
+                      delay: 0.38 + idx * 0.06,
+                      ease: EASE_OUT_QUART,
+                    }}
+                    className={`positive-card rounded-xl border-t-4 ${
+                      topColors[idx % topColors.length]
+                    } px-4 py-3.5`}
+                  >
+                    <div className="tabular-nums font-heading text-2xl font-extrabold text-slate-900">
+                      {stat.value}
+                    </div>
+                    <div className="text-xs font-medium text-slate-500 mt-0.5">
+                      {stat.label}
+                    </div>
+                  </motion.div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Right Column: Clip-Path Revealed 3D Tilt Operations Scorecard */}
+          <motion.div
+            initial={{ opacity: 0, y: 24, clipPath: "inset(8% 0% 8% 0% round 16px)" }}
+            animate={
+              ready
+                ? { opacity: 1, y: 0, clipPath: "inset(0% 0% 0% 0% round 16px)" }
+                : { opacity: 0, y: 24, clipPath: "inset(8% 0% 8% 0% round 16px)" }
+            }
+            transition={{ duration: 0.65, delay: 0.2, ease: EASE_OUT_QUART }}
+            className="hero-parallax-card lg:col-span-5"
+          >
+            <TiltSpotlightCard
+              maxTilt={3.5}
+              spotlightColor="rgba(250, 204, 21, 0.16)"
+              className="positive-card rounded-2xl p-6"
+            >
+              {/* Header */}
+              <div className="flex items-start justify-between gap-4 pb-4 border-b border-stone-100">
+                <div>
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-amber-600">
+                    Operations Scorecard
+                  </div>
+                  <h2 className="font-heading text-lg font-bold text-slate-900 mt-0.5">
+                    {personal.fullName} · {personal.role}
+                  </h2>
+                </div>
+                <span className="rounded-lg bg-amber-100/80 border border-amber-300/80 px-2.5 py-1 text-[11px] font-bold text-amber-900">
+                  Verified Impact
+                </span>
+              </div>
+
+              {/* Animated Shared-Layout 3-Tab Switcher */}
+              <div className="grid grid-cols-3 gap-1.5 rounded-xl bg-amber-50/70 p-1 border border-amber-200/60">
+                {kpiTabs.map((tab, idx) => (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setActiveTab(idx)}
+                    className={`relative rounded-lg py-2 px-2 text-xs font-semibold transition-colors cursor-pointer ${
+                      activeTab === idx
+                        ? "text-amber-900"
+                        : "text-slate-600 hover:text-slate-900"
+                    }`}
+                  >
+                    {activeTab === idx && (
+                      <motion.span
+                        layoutId="hero-scorecard-tab"
+                        transition={SPRING_TAB}
+                        className="absolute inset-0 rounded-lg bg-white shadow-xs border border-amber-200/80"
+                      />
+                    )}
+                    <span className="relative z-10">{tab.label}</span>
+                  </button>
+                ))}
+              </div>
+
+              {/* Active KPI Readout + GPU-Scaled Quarterly Bar Chart */}
+              <div className="rounded-xl bg-gradient-to-br from-amber-50/60 via-white to-emerald-50/50 border border-stone-200/80 p-4 space-y-4">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={current.id}
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -6 }}
+                    transition={{ duration: 0.2, ease: EASE_OUT_QUART }}
+                    className="space-y-4"
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <div>
+                        <div className="text-xs font-medium text-slate-500">
+                          {current.subtitle}
+                        </div>
+                        <div className="tabular-nums font-heading text-3xl font-extrabold text-slate-900 mt-1">
+                          {current.headline}
+                        </div>
+                      </div>
+                      <span
+                        className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-semibold ${current.badgeClass}`}
+                      >
+                        <TrendingUp className="h-3 w-3" />
+                        {current.delta}
+                      </span>
+                    </div>
+
+                    {/* Bar Chart */}
+                    <div className="grid grid-cols-4 gap-3 items-end h-24 pt-2">
+                      {current.bars.map((bar, barIdx) => (
+                        <div
+                          key={bar.period}
+                          className="flex flex-col items-center justify-end h-full gap-1.5"
+                        >
+                          <span className="tabular-nums text-[10px] font-bold text-slate-700">
+                            {bar.display}
+                          </span>
+                          <div className="w-full flex-1 flex items-end bg-stone-100 rounded-lg overflow-hidden p-0.5">
+                            <motion.div
+                              initial={{ scaleY: 0 }}
+                              animate={{ scaleY: 1 }}
+                              transition={{
+                                duration: 0.45,
+                                delay: barIdx * 0.05,
+                                ease: EASE_OUT_QUART,
+                              }}
+                              className={`w-full rounded-md origin-bottom ${current.barColor}`}
+                              style={{ height: `${bar.val}%` }}
+                            />
+                          </div>
+                          <span className="text-[10px] font-semibold text-slate-500">
+                            {bar.period}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+
+              {/* Core Mandate Quick List */}
+              <div className="grid grid-cols-2 gap-2.5">
+                {personal.pillars.map((pillar) => (
+                  <div
+                    key={pillar.title}
+                    className="rounded-xl bg-stone-50/90 border border-stone-200/70 p-3 flex items-start gap-2"
+                  >
+                    <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0 mt-0.5" />
+                    <span className="text-xs font-semibold text-slate-700 leading-snug">
+                      {pillar.title}
+                    </span>
+                  </div>
+                ))}
+              </div>
+
+              {/* Location & Education Footer */}
+              <div className="pt-3 border-t border-stone-100 flex flex-col gap-1.5 text-xs font-medium text-slate-600">
+                <div className="flex items-center gap-2">
+                  <MapPin className="h-3.5 w-3.5 text-amber-600 shrink-0" />
+                  <span>{personal.location}</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <GraduationCap className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
+                  <span>{personal.education}</span>
+                </div>
+              </div>
+            </TiltSpotlightCard>
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+}
