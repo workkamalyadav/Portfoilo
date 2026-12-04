@@ -156,100 +156,197 @@ export default function AboutSkillsProcess() {
 
   return (
     <>
-      {/* ABOUT & EXPERIENCE */}
+      {/* ABOUT & ORGANIZED EXPERIENCE */}
       <section
         id="about"
         ref={aboutRef}
         className="bg-white py-12 sm:py-14 px-4 sm:px-6 border-b border-amber-200/50"
       >
-        <div className="mx-auto max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          {/* Leadership Overview */}
+        <div className="mx-auto max-w-6xl space-y-7">
+          {/* Consistent Section Header */}
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={VIEWPORT_ONCE}
-            transition={{ duration: 0.5, ease: EASE_OUT_QUART }}
-            className="lg:col-span-6 h-full positive-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between gap-5"
+            transition={{ duration: 0.45, ease: EASE_OUT_QUART }}
+            className="flex flex-col md:flex-row md:items-end justify-between gap-4"
           >
-            <div className="space-y-4">
+            <div className="space-y-2 max-w-2xl">
               <span className="inline-block rounded-full bg-amber-100/80 border border-amber-300/80 px-3 py-1 text-xs font-bold uppercase tracking-wider text-amber-900">
-                Management Background
+                Experience &amp; Background
               </span>
-              <h2 className="font-heading text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 leading-snug">
-                {personal.aboutTitle}
+              <h2 className="font-heading text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
+                Leadership Journey &amp; Operational Scope
               </h2>
-              <div className="space-y-3 text-sm sm:text-base text-slate-600 leading-relaxed">
-                {personal.aboutParagraphs.map((para, i) => (
-                  <p key={i}>{para}</p>
-                ))}
-              </div>
-            </div>
-
-            <div className="pt-4 border-t border-stone-200 flex flex-wrap gap-2.5 text-xs font-medium text-slate-700">
-              <span className="inline-flex items-center gap-1.5 rounded-lg bg-amber-50/80 border border-amber-200/80 px-3 py-2">
-                <MapPin className="h-3.5 w-3.5 text-amber-600" />
-                {personal.location}
-              </span>
-              <span className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-50/80 border border-emerald-200/80 px-3 py-2">
-                <Globe2 className="h-3.5 w-3.5 text-emerald-600" />
-                {personal.languages.join(" · ")}
-              </span>
-              <span className="inline-flex items-center gap-1.5 rounded-lg bg-orange-50/80 border border-orange-200/80 px-3 py-2">
-                <Award className="h-3.5 w-3.5 text-orange-600" />
-                {personal.education}
-              </span>
+              <p className="text-sm sm:text-base text-slate-600">
+                Progression from hands-on floor leadership to regional P&amp;L
+                ownership, vendor governance, and multi-hub delivery.
+              </p>
             </div>
           </motion.div>
 
-          {/* Scroll-Drawn Career Progression Timeline */}
-          <div className="lg:col-span-6 h-full positive-card rounded-2xl p-6 sm:p-7 space-y-5">
-            <div className="flex items-center justify-between pb-3 border-b border-stone-100">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-xs font-bold uppercase tracking-wider text-emerald-700">
-                <Briefcase className="h-3.5 w-3.5" />
-                Career Progression
-              </span>
-              <span className="text-xs font-semibold text-slate-500">
-                Operations &amp; P&amp;L
-              </span>
-            </div>
-
-            <div className="career-timeline-list relative space-y-6">
-              {/* Background Track + Scroll-Drawn Golden-Emerald Spine (center at x=6px) */}
-              <div
-                aria-hidden="true"
-                className="absolute left-[5px] top-2 bottom-2 w-[2px] bg-stone-200 rounded-full"
-              />
-              <div
-                aria-hidden="true"
-                className="career-spine-fill absolute left-[5px] top-2 bottom-2 w-[2px] origin-top bg-gradient-to-b from-yellow-400 via-amber-500 to-emerald-500 rounded-full"
-              />
-
-              {experience.map((item, idx) => (
-                <div
-                  key={item.period}
-                  className="career-milestone relative pl-7 space-y-1"
-                >
-                  <span
-                    className={`absolute left-0 top-1.5 h-3 w-3 rounded-full ring-4 ring-white ${
-                      idx === 0 ? "bg-amber-500" : "bg-emerald-500"
-                    }`}
-                  />
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <h3 className="font-heading text-base sm:text-lg font-bold text-slate-900">
-                      {item.role}
-                    </h3>
-                    <span className="tabular-nums text-xs font-semibold rounded-md bg-amber-50 border border-amber-200/80 px-2.5 py-0.5 text-amber-900">
-                      {item.period}
-                    </span>
-                  </div>
-                  <div className="text-xs font-semibold text-emerald-700">
-                    {item.company}
-                  </div>
-                  <p className="text-sm text-slate-600 leading-relaxed">
-                    {item.summary}
-                  </p>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            {/* Left Column: Management Philosophy & Credentials */}
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={VIEWPORT_ONCE}
+              transition={{ duration: 0.5, ease: EASE_OUT_QUART }}
+              className="lg:col-span-5 h-full positive-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between gap-6"
+            >
+              <div className="space-y-4">
+                <div className="flex items-center justify-between pb-3 border-b border-stone-100">
+                  <span className="text-xs font-bold uppercase tracking-wider text-amber-700">
+                    Management Approach
+                  </span>
+                  <span className="rounded-md bg-amber-50 border border-amber-200/80 px-2.5 py-0.5 text-[11px] font-bold text-amber-900">
+                    6+ Years
+                  </span>
                 </div>
-              ))}
+
+                <h3 className="font-heading text-xl sm:text-2xl font-bold tracking-tight text-slate-900 leading-snug">
+                  {personal.aboutTitle}
+                </h3>
+
+                <div className="space-y-3 text-sm text-slate-600 leading-relaxed">
+                  {personal.aboutParagraphs.map((para, i) => (
+                    <p key={i}>{para}</p>
+                  ))}
+                </div>
+              </div>
+
+              {/* Structured Credentials List */}
+              <div className="space-y-2.5 pt-4 border-t border-stone-200">
+                <div className="rounded-xl bg-amber-50/70 border border-amber-200/70 px-3.5 py-2.5 flex items-center gap-3 text-xs">
+                  <MapPin className="h-4 w-4 text-amber-600 shrink-0" />
+                  <div>
+                    <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+                      Location
+                    </div>
+                    <div className="font-semibold text-slate-800">
+                      {personal.location}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="rounded-xl bg-emerald-50/60 border border-emerald-200/70 px-3.5 py-2.5 flex items-center gap-3 text-xs">
+                  <Award className="h-4 w-4 text-emerald-600 shrink-0" />
+                  <div>
+                    <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+                      Education
+                    </div>
+                    <div className="font-semibold text-slate-800">
+                      {personal.education}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="rounded-xl bg-stone-50 border border-stone-200/80 px-3.5 py-2.5 flex items-center gap-3 text-xs">
+                  <Globe2 className="h-4 w-4 text-orange-500 shrink-0" />
+                  <div>
+                    <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+                      Languages
+                    </div>
+                    <div className="font-semibold text-slate-800">
+                      {personal.languages.join(" · ")}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Right Column: Organized Career Timeline Cards */}
+            <div className="lg:col-span-7 h-full positive-card rounded-2xl p-6 sm:p-7 space-y-5">
+              <div className="flex items-center justify-between pb-3 border-b border-stone-100">
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-700">
+                  <Briefcase className="h-4 w-4" />
+                  Career Progression
+                </span>
+                <span className="text-xs font-semibold text-slate-500">
+                  3 Leadership Roles
+                </span>
+              </div>
+
+              <div className="career-timeline-list relative space-y-4">
+                {/* Scroll-Drawn Golden-Emerald Spine (center at x=6px) */}
+                <div
+                  aria-hidden="true"
+                  className="absolute left-[5px] top-3 bottom-3 w-[2px] bg-stone-200 rounded-full"
+                />
+                <div
+                  aria-hidden="true"
+                  className="career-spine-fill absolute left-[5px] top-3 bottom-3 w-[2px] origin-top bg-gradient-to-b from-yellow-400 via-amber-500 to-emerald-500 rounded-full"
+                />
+
+                {experience.map((item) => (
+                  <div
+                    key={item.period}
+                    className="career-milestone relative pl-7"
+                  >
+                    <span
+                      className={`absolute left-0 top-5 h-3 w-3 rounded-full ring-4 ring-white ${
+                        item.isCurrent ? "bg-amber-500" : "bg-emerald-500"
+                      }`}
+                    />
+
+                    <div className="rounded-xl border border-stone-200/80 bg-stone-50/60 p-4 sm:p-5 space-y-3 hover:border-amber-300/80 hover:bg-white transition-colors">
+                      {/* Top Row: Role, Current Badge & Period */}
+                      <div className="flex flex-wrap items-start justify-between gap-2">
+                        <div>
+                          <div className="flex flex-wrap items-center gap-2">
+                            <h3 className="font-heading text-base sm:text-lg font-bold text-slate-900">
+                              {item.role}
+                            </h3>
+                            {item.isCurrent && (
+                              <span className="rounded-full bg-emerald-100 border border-emerald-200 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-800">
+                                Current
+                              </span>
+                            )}
+                          </div>
+                          <div className="text-xs font-semibold text-amber-700 mt-0.5">
+                            {item.company} · {item.location}
+                          </div>
+                        </div>
+
+                        <span className="tabular-nums text-xs font-semibold rounded-md bg-white border border-amber-200/80 px-2.5 py-1 text-amber-900 shrink-0">
+                          {item.period}
+                        </span>
+                      </div>
+
+                      {/* Scope Summary Strip */}
+                      <div className="inline-block rounded-md bg-white border border-stone-200/80 px-2.5 py-1 text-[11px] font-semibold text-slate-700">
+                        {item.scopeBadge}
+                      </div>
+
+                      {/* Scannable Key Achievements */}
+                      <ul className="space-y-1.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        {item.highlights.map((bullet) => (
+                          <li key={bullet} className="flex items-start gap-2">
+                            <span
+                              className={`mt-1.5 h-1.5 w-1.5 rounded-full shrink-0 ${
+                                item.isCurrent ? "bg-amber-500" : "bg-emerald-500"
+                              }`}
+                            />
+                            <span>{bullet}</span>
+                          </li>
+                        ))}
+                      </ul>
+
+                      {/* Focus Tags */}
+                      <div className="flex flex-wrap gap-1.5 pt-1">
+                        {item.focusTags.map((tag) => (
+                          <span
+                            key={tag}
+                            className="rounded-md bg-white border border-stone-200 px-2 py-0.5 text-[10px] font-semibold text-slate-600"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>

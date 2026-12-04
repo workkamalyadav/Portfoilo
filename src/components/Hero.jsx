@@ -138,41 +138,94 @@ export default function Hero({ ready = true }) {
       onMouseMove={handleHeroPointer}
       className="sunlit-hero-bg relative overflow-x-clip pt-24 pb-12 sm:pt-28 sm:pb-14 px-4 sm:px-6 border-b border-amber-200/50"
     >
-      {/* Layered Architectural SVG Depth */}
+      {/* Continuous Low-Shadow Ambient Background Elements */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
+      >
+        {/* Soft Sunlit Ambient Glows */}
+        <div className="animate-hero-drift-a absolute -top-16 left-[8%] h-72 w-72 rounded-full bg-yellow-300/20 blur-3xl" />
+        <div className="animate-hero-drift-b absolute bottom-0 left-[34%] h-64 w-64 rounded-full bg-emerald-300/15 blur-3xl" />
+        <div className="animate-hero-drift-a absolute top-[22%] right-[12%] h-72 w-72 rounded-full bg-amber-300/18 blur-3xl" />
+
+        {/* Low-Shadow Floating Geometric Markers */}
+        <div
+          className="animate-hero-drift-a absolute top-24 left-[6%] h-12 w-12 rounded-2xl border border-amber-300/35 bg-amber-50/40 backdrop-blur-[2px]"
+          style={{ boxShadow: "0 8px 24px rgba(245, 158, 11, 0.06)" }}
+        />
+        <div
+          className="animate-hero-drift-b absolute bottom-16 left-[46%] h-9 w-9 rounded-xl border border-emerald-300/35 bg-emerald-50/40 rotate-12"
+          style={{ boxShadow: "0 8px 20px rgba(16, 185, 129, 0.06)" }}
+        />
+        <div
+          className="animate-hero-drift-b absolute top-36 right-[42%] h-5 w-16 rounded-full border border-amber-300/30 bg-white/50"
+          style={{ boxShadow: "0 6px 18px rgba(28, 25, 23, 0.04)" }}
+        />
+
+        {/* Bottom-Left Subtle Counter-Rotating Ring */}
+        <svg
+          viewBox="0 0 240 240"
+          className="animate-hero-spin-reverse absolute -bottom-20 -left-16 h-64 w-64 opacity-30"
+        >
+          <circle
+            cx="120"
+            cy="120"
+            r="96"
+            fill="none"
+            stroke="#10b981"
+            strokeOpacity="0.32"
+            strokeWidth="1"
+            strokeDasharray="5 9"
+          />
+          <circle
+            cx="120"
+            cy="120"
+            r="64"
+            fill="none"
+            stroke="#f59e0b"
+            strokeOpacity="0.25"
+            strokeWidth="1"
+          />
+        </svg>
+      </div>
+
+      {/* Layered Architectural SVG Depth (Top-Right Continuous Spin + Scroll/Pointer Parallax) */}
       <div
         ref={orbitRef}
         aria-hidden="true"
         style={{ transition: "transform 450ms cubic-bezier(0.22, 1, 0.36, 1)" }}
-        className="pointer-events-none absolute -top-24 -right-24 sm:right-6 h-[28.75rem] w-[28.75rem] opacity-65"
+        className="pointer-events-none absolute -top-24 -right-24 sm:right-6 h-[28.75rem] w-[28.75rem] opacity-40"
       >
-        <svg viewBox="0 0 400 400" className="hero-orbit-svg h-full w-full">
-          <defs>
-            <linearGradient id="orbitGold" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#facc15" stopOpacity="0.45" />
-              <stop offset="50%" stopColor="#f59e0b" stopOpacity="0.25" />
-              <stop offset="100%" stopColor="#10b981" stopOpacity="0.35" />
-            </linearGradient>
-          </defs>
-          <circle
-            cx="200"
-            cy="200"
-            r="172"
-            fill="none"
-            stroke="url(#orbitGold)"
-            strokeWidth="1.2"
-            strokeDasharray="6 8"
-          />
-          <circle
-            cx="200"
-            cy="200"
-            r="122"
-            fill="none"
-            stroke="rgba(245, 158, 11, 0.22)"
-            strokeWidth="1"
-          />
-          <circle cx="372" cy="200" r="4" fill="#f59e0b" />
-          <circle cx="94" cy="139" r="3.5" fill="#10b981" />
-        </svg>
+        <div className="hero-orbit-svg h-full w-full">
+          <svg viewBox="0 0 400 400" className="animate-hero-spin h-full w-full">
+            <defs>
+              <linearGradient id="orbitGold" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stopColor="#facc15" stopOpacity="0.45" />
+                <stop offset="50%" stopColor="#f59e0b" stopOpacity="0.25" />
+                <stop offset="100%" stopColor="#10b981" stopOpacity="0.35" />
+              </linearGradient>
+            </defs>
+            <circle
+              cx="200"
+              cy="200"
+              r="172"
+              fill="none"
+              stroke="url(#orbitGold)"
+              strokeWidth="1.2"
+              strokeDasharray="6 8"
+            />
+            <circle
+              cx="200"
+              cy="200"
+              r="122"
+              fill="none"
+              stroke="rgba(245, 158, 11, 0.22)"
+              strokeWidth="1"
+            />
+            <circle cx="372" cy="200" r="4" fill="#f59e0b" />
+            <circle cx="94" cy="139" r="3.5" fill="#10b981" />
+          </svg>
+        </div>
       </div>
 
       <div className="relative z-10 mx-auto max-w-6xl">
@@ -301,16 +354,16 @@ export default function Hero({ ready = true }) {
               className="positive-card rounded-2xl p-6"
             >
               {/* Header */}
-              <div className="flex items-start justify-between gap-4 pb-4 border-b border-stone-100">
+              <div className="flex items-center justify-between gap-4 pb-3.5 border-b border-stone-100">
                 <div>
                   <div className="text-[11px] font-bold uppercase tracking-wider text-amber-600">
-                    Operations Scorecard
+                    Performance Overview
                   </div>
                   <h2 className="font-heading text-lg font-bold text-slate-900 mt-0.5">
-                    {personal.fullName} · {personal.role}
+                    Operations Scorecard
                   </h2>
                 </div>
-                <span className="rounded-lg bg-amber-100/80 border border-amber-300/80 px-2.5 py-1 text-[11px] font-bold text-amber-900">
+                <span className="shrink-0 whitespace-nowrap rounded-lg bg-amber-100/80 border border-amber-300/80 px-2.5 py-1 text-[11px] font-bold text-amber-900">
                   Verified Impact
                 </span>
               </div>

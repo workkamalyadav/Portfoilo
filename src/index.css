@@ -106,6 +106,50 @@
   animation: gradientShift 7s ease infinite;
 }
 
+/* Continuous low-opacity GPU background motion for Hero */
+@keyframes heroDriftA {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(24px, -18px, 0) rotate(8deg);
+  }
+}
+
+@keyframes heroDriftB {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(-22px, 20px, 0) rotate(-10deg);
+  }
+}
+
+@keyframes heroSlowSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-hero-drift-a {
+  animation: heroDriftA 18s ease-in-out infinite;
+}
+
+.animate-hero-drift-b {
+  animation: heroDriftB 22s ease-in-out infinite;
+}
+
+.animate-hero-spin {
+  animation: heroSlowSpin 52s linear infinite;
+}
+
+.animate-hero-spin-reverse {
+  animation: heroSlowSpin 64s linear infinite reverse;
+}
+
 /* Clean scrollbar */
 ::-webkit-scrollbar {
   width: 8px;

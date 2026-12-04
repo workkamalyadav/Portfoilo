@@ -266,24 +266,44 @@ export const portfolioData = {
   experience: [
     {
       period: "2023 — Present",
+      isCurrent: true,
       role: "Operations Manager",
-      company: "Meridian Logistics & Services · Gurugram",
-      summary:
-        "Own regional operations across 3 hubs and a 45-person team; oversee ₹18 Cr annual operating budget, vendor SLAs, and weekly executive MIS.",
+      company: "Meridian Logistics & Services",
+      location: "Gurugram",
+      scopeBadge: "3 Regional Hubs · 45+ Team · ₹18 Cr Budget",
+      highlights: [
+        "Direct end-to-end daily operations across 3 fulfillment hubs, lifting SLA adherence from 86.4% to 99.2%.",
+        "Consolidated 28 vendor contracts into 12 SLA-backed partners, delivering ₹1.4 Cr in annual savings.",
+        "Run weekly executive MIS reviews covering unit cost, turnaround time, and capacity forecasts.",
+      ],
+      focusTags: ["P&L Ownership", "SLA Governance", "Vendor QBRs"],
     },
     {
       period: "2021 — 2023",
+      isCurrent: false,
       role: "Assistant Operations Manager",
       company: "ScaleOps Retail Pvt. Ltd.",
-      summary:
-        "Led shift supervisors, reduced fulfillment TAT by 29%, and rolled out standardized quality audits across dispatch and customer support.",
+      location: "Delhi NCR",
+      scopeBadge: "24/6 Shift Operations · 30+ Associates",
+      highlights: [
+        "Managed multi-shift supervisors and reduced order-to-dispatch turnaround time by 29%.",
+        "Built an 11-day structured onboarding playbook, cutting new-hire ramp-up time by 60%.",
+        "Standardized dispatch quality audits, lifting customer satisfaction (CSAT) to 4.8 / 5.0.",
+      ],
+      focusTags: ["Shift Planning", "SOP Rollout", "Team Coaching"],
     },
     {
       period: "2019 — 2021",
+      isCurrent: false,
       role: "Senior Operations Executive / Team Lead",
       company: "Apex Supply Solutions",
-      summary:
-        "Managed daily floor allocations, client escalation resolution, and weekly vendor performance tracking for enterprise accounts.",
+      location: "Noida",
+      scopeBadge: "Enterprise Accounts · 15-Member Floor Team",
+      highlights: [
+        "Supervised daily floor allocations, client escalation resolution, and weekly partner scorecards.",
+        "Introduced blind inventory cycle counts that brought shrinkage down from 4.6% to 0.9%.",
+      ],
+      focusTags: ["Floor Execution", "Escalation Mgmt", "Inventory Audits"],
     },
   ],
 
