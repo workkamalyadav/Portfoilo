@@ -50,7 +50,7 @@ export function LenisProvider({ children }) {
       const anchor = e.target.closest('a[href^="#"]');
       if (!anchor) return;
       const hash = anchor.getAttribute("href");
-      if (!hash || hash === "#") return;
+      if (!hash || hash === "#" || hash.startsWith("#/")) return;
       const target = document.querySelector(hash);
       if (!target) return;
       e.preventDefault();

@@ -7,11 +7,12 @@ import {
   ArrowUp,
   ExternalLink,
   Phone,
+  MapPin,
 } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { portfolioData } from "../data/portfolioData";
 import { EASE_OUT_QUART, VIEWPORT_ONCE } from "../lib/motionTokens";
-import { MagneticAction } from "./MotionEffects";
+import { MagneticAction, ScrollSectionReveal } from "./MotionEffects";
 
 export default function ContactFooter() {
   const { personal, socials } = portfolioData;
@@ -42,7 +43,7 @@ export default function ContactFooter() {
         id="contact"
         className="sunlit-band-bg overflow-x-clip py-12 sm:py-14 px-4 sm:px-6"
       >
-        <div className="mx-auto max-w-6xl">
+        <ScrollSectionReveal className="mx-auto max-w-6xl">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -292,24 +293,101 @@ export default function ContactFooter() {
               </div>
             </div>
           </motion.div>
-        </div>
+        </ScrollSectionReveal>
       </section>
 
-      {/* Clean Light Footer */}
-      <footer className="bg-white text-slate-500 border-t border-amber-200/60 py-6 px-4 sm:px-6">
-        <div className="mx-auto max-w-6xl flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
-          <div>
-            © {new Date().getFullYear()} {personal.fullName} · Operations
-            Management Portfolio.
+      {/* Clean, Balanced Executive Footer */}
+      <footer className="bg-white text-slate-600 border-t border-amber-200/70">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          {/* Top Row: Brand, Single-Line Navigation & Back to Top */}
+          <div className="py-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            {/* Brand */}
+            <a
+              href="#top"
+              aria-label={`${personal.fullName} — ${personal.role}`}
+              className="inline-flex items-center group shrink-0"
+            >
+              <img
+                src="/navbar-logo-full.png"
+                alt={`${personal.fullName} — ${personal.role}`}
+                className="h-10 sm:h-11 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.03]"
+              />
+            </a>
+
+            {/* Horizontal Quick Links */}
+            <nav
+              aria-label="Footer navigation"
+              className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm font-medium"
+            >
+              {[
+                { label: "Initiatives", href: "#work" },
+                { label: "Experience", href: "#about" },
+                { label: "Competencies", href: "#skills" },
+                { label: "Approach", href: "#process" },
+                { label: "Gallery", href: "#gallery" },
+                { label: "Graphics", href: "#graphics" },
+                { label: "PDF Flipbook", href: "#/flipbook" },
+                { label: "Contact", href: "#contact" },
+              ].map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  className="text-slate-600 hover:text-amber-700 transition-colors whitespace-nowrap"
+                >
+                  {link.label}
+                </a>
+              ))}
+            </nav>
+
+            {/* Back to Top CTA */}
+            <div className="shrink-0">
+              <MagneticAction
+                href="#top"
+                strength={0.14}
+                className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-yellow-400 to-amber-500 px-4 py-2 text-xs font-bold text-slate-950 shadow-xs shadow-amber-400/25 hover:brightness-105 whitespace-nowrap"
+              >
+                <span className="relative z-10">Back to top</span>
+                <ArrowUp className="relative z-10 h-3.5 w-3.5" />
+              </MagneticAction>
+            </div>
           </div>
 
-          <a
-            href="#top"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-amber-200 bg-amber-50/70 px-3.5 py-1.5 font-semibold text-amber-900 hover:bg-amber-100 transition-colors"
-          >
-            <span>Back to top</span>
-            <ArrowUp className="h-3.5 w-3.5" />
-          </a>
+          {/* Bottom Row: Copyright, Location & Direct Links */}
+          <div className="py-5 border-t border-stone-200/80 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+            <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+              <span>
+                © {new Date().getFullYear()} {personal.fullName}. All rights
+                reserved.
+              </span>
+              <span className="hidden sm:inline text-stone-300">•</span>
+              <span className="inline-flex items-center gap-1 text-slate-500">
+                <MapPin className="h-3.5 w-3.5 text-amber-600" />
+                Jaipur, Rajasthan
+              </span>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-center gap-3">
+              <a
+                href={`mailto:${personal.email}`}
+                className="font-semibold text-slate-700 hover:text-amber-700 transition-colors"
+              >
+                {personal.email}
+              </a>
+              {socials.map((s) => (
+                <span key={s.name} className="inline-flex items-center gap-3">
+                  <span className="text-stone-300">•</span>
+                  <a
+                    href={s.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="font-medium text-slate-600 hover:text-amber-700 transition-colors"
+                  >
+                    {s.name}
+                  </a>
+                </span>
+              ))}
+            </div>
+          </div>
         </div>
       </footer>
     </>

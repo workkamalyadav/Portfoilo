@@ -11,6 +11,7 @@ export default defineConfig({
           'vendor-react': ['react', 'react-dom'],
           'vendor-motion': ['motion'],
           'vendor-scroll': ['gsap', '@gsap/react', 'lenis'],
+          'vendor-pdf': ['pdfjs-dist'],
         },
       },
     },

@@ -1,5 +1,10 @@
 import { useRef } from "react";
-import { motion } from "motion/react";
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from "motion/react";
 import { EASE_OUT_QUART } from "../lib/motionTokens";
 
 /**
@@ -161,5 +166,82 @@ export function SplitWordReveal({
         </span>
       ))}
     </>
+  );
+}
+
+/**
+ * Scroll-scrubbed vertical narrative connector placed at section boundaries.
+ * Zero extra vertical space (-my-5) while visually threading sections together.
+ */
+export function SectionBridge({ tone = "amber" }) {
+  const ref = useRef(null);
+  const prefersReduced = useReducedMotion();
+
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start 92%", "end 45%"],
+  });
+
+  const lineScale = useTransform(scrollYProgress, [0, 1], [0, 1]);
+  const nodeScale = useTransform(scrollYProgress, [0.35, 1], [0.4, 1]);
+  const nodeOpacity = useTransform(scrollYProgress, [0.2, 0.85], [0.3, 1]);
+
+  const gradientClass =
+    tone === "emerald"
+      ? "from-amber-400 via-emerald-500 to-teal-400"
+      : "from-yellow-400 via-amber-500 to-emerald-500";
+
+  return (
+    <div
+      ref={ref}
+      aria-hidden="true"
+      className="pointer-events-none relative z-20 -my-5 flex h-10 items-center justify-center"
+    >
+      <div className="relative h-full w-[2px] rounded-full bg-stone-200/80 overflow-hidden">
+        <motion.div
+          style={prefersReduced ? undefined : { scaleY: lineScale }}
+          className={`h-full w-full origin-top bg-gradient-to-b ${gradientClass}`}
+        />
+      </div>
+      <motion.span
+        style={
+          prefersReduced
+            ? undefined
+            : { scale: nodeScale, opacity: nodeOpacity }
+        }
+        className={`absolute h-2.5 w-2.5 rounded-full ring-4 ring-white shadow-xs ${
+          tone === "emerald" ? "bg-emerald-500" : "bg-amber-500"
+        }`}
+      />
+    </div>
+  );
+}
+
+/**
+ * Scroll-linked spatial entry wrapper that smoothly scales & settles a section's
+ * inner container as it enters the viewport, creating connected reel continuity.
+ * Never wrap GSAP-pinned sections with this component.
+ */
+export function ScrollSectionReveal({ children, className = "" }) {
+  const ref = useRef(null);
+  const prefersReduced = useReducedMotion();
+
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start 96%", "start 55%"],
+  });
+
+  const y = useTransform(scrollYProgress, [0, 1], [24, 0]);
+  const scale = useTransform(scrollYProgress, [0, 1], [0.985, 1]);
+  const opacity = useTransform(scrollYProgress, [0, 1], [0.68, 1]);
+
+  return (
+    <motion.div
+      ref={ref}
+      style={prefersReduced ? undefined : { y, scale, opacity }}
+      className={className}
+    >
+      {children}
+    </motion.div>
   );
 }

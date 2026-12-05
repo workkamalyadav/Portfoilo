@@ -15,10 +15,11 @@ export const portfolioData = {
     role: "Operations Manager",
     taglineBadge: "Operations Leadership · Process & Delivery Excellence",
     availability: "Open to Senior Operations & General Management Roles",
-    location: "Gurugram / Delhi NCR, India · Pan-India & Hybrid",
+    location: "Jaipur, Rajasthan · Pan-India & Hybrid",
     email: "kamal.yadav@opsleadership.in",
     phone: "+91 98XXX XXXXX",
     resumeUrl: "#contact", // Replace with your PDF resume path e.g. "/Rohan-Verma-Resume.pdf"
+    flipbookPdfUrl: "/docs/kamal-yadav-portfolio.pdf", // Default PDF for the Flipbook page
 
     heroHeadlineStart: "Turning Operational Complexity into",
     heroHeadlineAccent: "Predictable Execution.",
@@ -269,14 +270,20 @@ export const portfolioData = {
       isCurrent: true,
       role: "Operations Manager",
       company: "Meridian Logistics & Services",
-      location: "Gurugram",
-      scopeBadge: "3 Regional Hubs · 45+ Team · ₹18 Cr Budget",
+      location: "Jaipur, Rajasthan",
+      roleSummary:
+        "Leading multi-hub regional delivery, vendor governance, and full P&L accountability across high-volume fulfillment operations.",
+      metrics: [
+        { label: "Regional Scope", value: "3 Hubs" },
+        { label: "Team Size", value: "45+ Staff" },
+        { label: "Annual Budget", value: "₹18 Cr" },
+      ],
       highlights: [
         "Direct end-to-end daily operations across 3 fulfillment hubs, lifting SLA adherence from 86.4% to 99.2%.",
         "Consolidated 28 vendor contracts into 12 SLA-backed partners, delivering ₹1.4 Cr in annual savings.",
         "Run weekly executive MIS reviews covering unit cost, turnaround time, and capacity forecasts.",
       ],
-      focusTags: ["P&L Ownership", "SLA Governance", "Vendor QBRs"],
+      focusTags: ["P&L Ownership", "SLA Governance", "Vendor QBRs", "Executive MIS"],
     },
     {
       period: "2021 — 2023",
@@ -284,13 +291,19 @@ export const portfolioData = {
       role: "Assistant Operations Manager",
       company: "ScaleOps Retail Pvt. Ltd.",
       location: "Delhi NCR",
-      scopeBadge: "24/6 Shift Operations · 30+ Associates",
+      roleSummary:
+        "Owned 24/6 shift floor execution, supervisor coaching, and standardized dispatch quality across high-growth retail operations.",
+      metrics: [
+        { label: "Shift Coverage", value: "24/6 Ops" },
+        { label: "Floor Team", value: "30+ Staff" },
+        { label: "TAT Reduction", value: "-29%" },
+      ],
       highlights: [
         "Managed multi-shift supervisors and reduced order-to-dispatch turnaround time by 29%.",
         "Built an 11-day structured onboarding playbook, cutting new-hire ramp-up time by 60%.",
         "Standardized dispatch quality audits, lifting customer satisfaction (CSAT) to 4.8 / 5.0.",
       ],
-      focusTags: ["Shift Planning", "SOP Rollout", "Team Coaching"],
+      focusTags: ["Shift Planning", "SOP Rollout", "Onboarding", "Team Coaching"],
     },
     {
       period: "2019 — 2021",
@@ -298,10 +311,17 @@ export const portfolioData = {
       role: "Senior Operations Executive / Team Lead",
       company: "Apex Supply Solutions",
       location: "Noida",
-      scopeBadge: "Enterprise Accounts · 15-Member Floor Team",
+      roleSummary:
+        "Supervised daily floor allocations, client escalation resolution, and weekly inventory & partner audits for enterprise accounts.",
+      metrics: [
+        { label: "Team Led", value: "15 Staff" },
+        { label: "Shrinkage Drop", value: "4.6% → 0.9%" },
+        { label: "Account Tier", value: "Enterprise" },
+      ],
       highlights: [
         "Supervised daily floor allocations, client escalation resolution, and weekly partner scorecards.",
         "Introduced blind inventory cycle counts that brought shrinkage down from 4.6% to 0.9%.",
+        "Maintained weekly SLA reporting cadence for key B2B enterprise client accounts.",
       ],
       focusTags: ["Floor Execution", "Escalation Mgmt", "Inventory Audits"],
     },
@@ -320,6 +340,219 @@ export const portfolioData = {
         "He treats operational budgets like his own business. His vendor consolidation and MIS discipline directly saved over ₹1.4 Cr while actually improving partner service quality.",
       author: "Meenakshi Iyer",
       title: "Head of Finance & Strategy",
+    },
+  ],
+
+  // 8. Work & Professional Life Gallery
+  // Replace image paths below with your own photos placed inside public/gallery/
+  gallery: [
+    {
+      id: "morning-kpi-standup",
+      title: "Morning Floor Standup & KPI Briefing",
+      category: "Floor Leadership",
+      location: "Jaipur Regional Hub",
+      date: "2026",
+      image: "/gallery/ops-briefing.jpg",
+      caption:
+        "Aligning shift leads on daily dispatch SLAs, exception queues, and peak-hour staffing before floor handover.",
+    },
+    {
+      id: "hub-dispatch-walkthrough",
+      title: "Regional Fulfillment Hub Walkthrough",
+      category: "Hub Operations",
+      location: "Jaipur Hub 02",
+      date: "2026",
+      image: "/gallery/hub-walkthrough.jpg",
+      caption:
+        "On-the-ground process audit and live tablet dispatch review to eliminate bottlenecks across outbound lanes.",
+    },
+    {
+      id: "operations-planning-desk",
+      title: "SOP Design & Weekly MIS Planning",
+      category: "Strategy & QBR",
+      location: "Executive Workspace",
+      date: "2025",
+      image: "/gallery/workspace-strategy.jpg",
+      caption:
+        "Structuring weekly SLA variance trackers, shift rosters, and continuous improvement playbooks.",
+    },
+  ],
+
+  // 9. Graphic Design Portfolio (Posters, Banners, Cover Images, Blog Thumbnails)
+  // To showcase your real design files: place them inside public/graphics/
+  // and set `image: "/graphics/your-filename.jpg"` on any item below.
+  graphicsWork: [
+    {
+      id: "summit-event-poster",
+      title: "Operations Excellence Summit — Event Poster",
+      category: "Posters",
+      dimensions: "1080 × 1350 px",
+      year: "2026",
+      tools: ["Adobe Photoshop", "Illustrator"],
+      previewType: "poster-summit",
+      image: "", // Optional: e.g. "/graphics/poster-1.jpg"
+      brief:
+        "High-contrast editorial event poster built with bold typographic hierarchy, keynote speaker callouts, and brand-aligned golden accents for print & social circulation.",
+    },
+    {
+      id: "campaign-launch-poster",
+      title: "Product & Seasonal Campaign Poster",
+      category: "Posters",
+      dimensions: "1080 × 1440 px",
+      year: "2025",
+      tools: ["Illustrator", "Canva Pro"],
+      previewType: "poster-campaign",
+      image: "",
+      brief:
+        "Promotional visual poster balancing clean focal framing, badge hierarchy, and scannable offer call-to-action for retail and digital displays.",
+    },
+    {
+      id: "web-hero-banner",
+      title: "E-Commerce & SaaS Promotional Web Banner",
+      category: "Banners",
+      dimensions: "1920 × 640 px",
+      year: "2026",
+      tools: ["Photoshop", "Figma"],
+      previewType: "banner-web",
+      image: "",
+      brief:
+        "Wide-format homepage hero and festive campaign banner engineered for fast visual scanning across desktop and mobile responsive crops.",
+    },
+    {
+      id: "linkedin-brand-cover",
+      title: "Executive LinkedIn & Brand Cover System",
+      category: "Cover Images",
+      dimensions: "1584 × 396 px",
+      year: "2026",
+      tools: ["Figma", "Canva Pro"],
+      previewType: "cover-executive",
+      image: "",
+      brief:
+        "Cohesive LinkedIn profile header and company page cover system designed around safe-zone alignment so profile avatars never obstruct key messaging.",
+    },
+    {
+      id: "ops-blog-thumbnails",
+      title: "Operations & Leadership Blog Thumbnail Series",
+      category: "Blog Thumbnails",
+      dimensions: "1200 × 630 px",
+      year: "2026",
+      tools: ["Figma", "Photoshop"],
+      previewType: "thumb-ops",
+      image: "",
+      brief:
+        "Modular 16:9 article thumbnail template system created for weekly LinkedIn newsletters, Medium essays, and internal SOP playbooks.",
+    },
+    {
+      id: "growth-blog-thumbnails",
+      title: "Supply Chain & Cost Insights — Editorial Thumbnails",
+      category: "Blog Thumbnails",
+      dimensions: "1280 × 720 px",
+      year: "2025",
+      tools: ["Canva Pro", "Illustrator"],
+      previewType: "thumb-growth",
+      image: "",
+      brief:
+        "Data-driven thumbnail visual language pairing clean stat callouts with distinct category color strips for higher click-through rates.",
+    },
+  ],
+
+  // 10. Tools & Software Stack (Edit/add tools you use daily)
+  toolsStack: [
+    {
+      name: "Microsoft Excel",
+      short: "XLS",
+      category: "Analytics & MIS",
+      useCase: "MIS, Pivot Models & P&L",
+      level: "Daily Driver",
+      accent: "bg-emerald-50 text-emerald-700 border-emerald-200",
+    },
+    {
+      name: "Google Sheets",
+      short: "GS",
+      category: "Analytics & MIS",
+      useCase: "Live Trackers & Shift Rosters",
+      level: "Daily Driver",
+      accent: "bg-emerald-50 text-emerald-700 border-emerald-200",
+    },
+    {
+      name: "Power BI",
+      short: "PBI",
+      category: "Analytics & MIS",
+      useCase: "KPI & Executive Dashboards",
+      level: "Advanced",
+      accent: "bg-amber-50 text-amber-800 border-amber-200",
+    },
+    {
+      name: "Notion",
+      short: "NT",
+      category: "Analytics & MIS",
+      useCase: "SOP Wiki & Ops Playbooks",
+      level: "Daily Driver",
+      accent: "bg-stone-100 text-slate-800 border-stone-300",
+    },
+    {
+      name: "SAP / ERP",
+      short: "SAP",
+      category: "Operations & ERP",
+      useCase: "Inventory, POs & Dispatch",
+      level: "Advanced",
+      accent: "bg-sky-50 text-sky-700 border-sky-200",
+    },
+    {
+      name: "Zoho Ops & CRM",
+      short: "ZH",
+      category: "Operations & ERP",
+      useCase: "Vendor & Escalation Workflows",
+      level: "Advanced",
+      accent: "bg-amber-50 text-amber-800 border-amber-200",
+    },
+    {
+      name: "Jira",
+      short: "JR",
+      category: "Operations & ERP",
+      useCase: "SLA Queues & Issue Tracking",
+      level: "Proficient",
+      accent: "bg-sky-50 text-sky-700 border-sky-200",
+    },
+    {
+      name: "Asana",
+      short: "AS",
+      category: "Operations & ERP",
+      useCase: "Cross-Team Rollout Plans",
+      level: "Proficient",
+      accent: "bg-orange-50 text-orange-700 border-orange-200",
+    },
+    {
+      name: "Adobe Photoshop",
+      short: "Ps",
+      category: "Graphic Design",
+      useCase: "Posters, Banners & Retouching",
+      level: "Advanced",
+      accent: "bg-sky-50 text-sky-800 border-sky-200",
+    },
+    {
+      name: "Adobe Illustrator",
+      short: "Ai",
+      category: "Graphic Design",
+      useCase: "Vector Posters & Brand Assets",
+      level: "Advanced",
+      accent: "bg-orange-50 text-orange-800 border-orange-200",
+    },
+    {
+      name: "Canva Pro",
+      short: "Cv",
+      category: "Graphic Design",
+      useCase: "Social Covers & Thumbnails",
+      level: "Daily Driver",
+      accent: "bg-teal-50 text-teal-700 border-teal-200",
+    },
+    {
+      name: "Figma",
+      short: "Fg",
+      category: "Graphic Design",
+      useCase: "Web Banners & Layout Systems",
+      level: "Proficient",
+      accent: "bg-amber-50 text-amber-800 border-amber-200",
     },
   ],
 };

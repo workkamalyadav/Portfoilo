@@ -6,6 +6,8 @@ import {
   MapPin,
   GraduationCap,
   TrendingUp,
+  GripHorizontal,
+  Zap,
 } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import gsap from "gsap";
@@ -75,6 +77,7 @@ export default function Hero({ ready = true }) {
   const current = kpiTabs[activeTab];
   const heroRef = useRef(null);
   const orbitRef = useRef(null);
+  const networkRef = useRef(null);
 
   useGSAP(
     () => {
@@ -104,15 +107,14 @@ export default function Hero({ ready = true }) {
           },
         });
 
-        gsap.to(".hero-orbit-svg", {
-          rotation: 36,
-          yPercent: 18,
+        gsap.to(".hero-bg-parallax", {
+          yPercent: 6,
           ease: "none",
           scrollTrigger: {
             trigger: heroRef.current,
             start: "top top",
             end: "bottom top",
-            scrub: 0.9,
+            scrub: 0.8,
           },
         });
       });
@@ -121,14 +123,27 @@ export default function Hero({ ready = true }) {
   );
 
   const handleHeroPointer = (e) => {
-    if (!orbitRef.current) return;
     if (window.matchMedia("(pointer: coarse), (prefers-reduced-motion: reduce)").matches) {
       return;
     }
     const rect = e.currentTarget.getBoundingClientRect();
-    const dx = ((e.clientX - rect.left) / rect.width - 0.5) * 26;
-    const dy = ((e.clientY - rect.top) / rect.height - 0.5) * 20;
-    orbitRef.current.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
+    const relX = (e.clientX - rect.left) / rect.width;
+    const relY = (e.clientY - rect.top) / rect.height;
+
+    e.currentTarget.style.setProperty("--hx", `${(relX * 100).toFixed(1)}%`);
+    e.currentTarget.style.setProperty("--hy", `${(relY * 100).toFixed(1)}%`);
+
+    if (orbitRef.current) {
+      const dx = (relX - 0.5) * -14;
+      const dy = (relY - 0.5) * -10;
+      orbitRef.current.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
+    }
+
+    if (networkRef.current) {
+      const nx = (relX - 0.5) * -28;
+      const ny = (relY - 0.5) * -20;
+      networkRef.current.style.transform = `translate3d(${nx}px, ${ny}px, 0)`;
+    }
   };
 
   return (
@@ -138,122 +153,113 @@ export default function Hero({ ready = true }) {
       onMouseMove={handleHeroPointer}
       className="sunlit-hero-bg relative overflow-x-clip pt-24 pb-12 sm:pt-28 sm:pb-14 px-4 sm:px-6 border-b border-amber-200/50"
     >
-      {/* Continuous Low-Shadow Ambient Background Elements */}
+      {/* Clean Sunlit World-Map Watermark + Animated Route Network + Cursor Spotlight */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
       >
-        {/* Soft Sunlit Ambient Glows */}
-        <div className="animate-hero-drift-a absolute -top-16 left-[8%] h-72 w-72 rounded-full bg-yellow-300/20 blur-3xl" />
-        <div className="animate-hero-drift-b absolute bottom-0 left-[34%] h-64 w-64 rounded-full bg-emerald-300/15 blur-3xl" />
-        <div className="animate-hero-drift-a absolute top-[22%] right-[12%] h-72 w-72 rounded-full bg-amber-300/18 blur-3xl" />
-
-        {/* Low-Shadow Floating Geometric Markers */}
         <div
-          className="animate-hero-drift-a absolute top-24 left-[6%] h-12 w-12 rounded-2xl border border-amber-300/35 bg-amber-50/40 backdrop-blur-[2px]"
-          style={{ boxShadow: "0 8px 24px rgba(245, 158, 11, 0.06)" }}
-        />
-        <div
-          className="animate-hero-drift-b absolute bottom-16 left-[46%] h-9 w-9 rounded-xl border border-emerald-300/35 bg-emerald-50/40 rotate-12"
-          style={{ boxShadow: "0 8px 20px rgba(16, 185, 129, 0.06)" }}
-        />
-        <div
-          className="animate-hero-drift-b absolute top-36 right-[42%] h-5 w-16 rounded-full border border-amber-300/30 bg-white/50"
-          style={{ boxShadow: "0 6px 18px rgba(28, 25, 23, 0.04)" }}
-        />
-
-        {/* Bottom-Left Subtle Counter-Rotating Ring */}
-        <svg
-          viewBox="0 0 240 240"
-          className="animate-hero-spin-reverse absolute -bottom-20 -left-16 h-64 w-64 opacity-30"
+          ref={orbitRef}
+          style={{ transition: "transform 500ms cubic-bezier(0.22, 1, 0.36, 1)" }}
+          className="hero-bg-parallax absolute -inset-5"
         >
-          <circle
-            cx="120"
-            cy="120"
-            r="96"
-            fill="none"
-            stroke="#10b981"
-            strokeOpacity="0.32"
-            strokeWidth="1"
-            strokeDasharray="5 9"
+          <img
+            src="/hero-bg.jpg"
+            alt=""
+            className="h-full w-full object-cover object-right sm:object-center opacity-95 select-none"
           />
-          <circle
-            cx="120"
-            cy="120"
-            r="64"
-            fill="none"
-            stroke="#f59e0b"
-            strokeOpacity="0.25"
-            strokeWidth="1"
-          />
-        </svg>
-      </div>
+        </div>
 
-      {/* Layered Architectural SVG Depth (Top-Right Continuous Spin + Scroll/Pointer Parallax) */}
-      <div
-        ref={orbitRef}
-        aria-hidden="true"
-        style={{ transition: "transform 450ms cubic-bezier(0.22, 1, 0.36, 1)" }}
-        className="pointer-events-none absolute -top-24 -right-24 sm:right-6 h-[28.75rem] w-[28.75rem] opacity-40"
-      >
-        <div className="hero-orbit-svg h-full w-full">
-          <svg viewBox="0 0 400 400" className="animate-hero-spin h-full w-full">
-            <defs>
-              <linearGradient id="orbitGold" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stopColor="#facc15" stopOpacity="0.45" />
-                <stop offset="50%" stopColor="#f59e0b" stopOpacity="0.25" />
-                <stop offset="100%" stopColor="#10b981" stopOpacity="0.35" />
-              </linearGradient>
-            </defs>
-            <circle
-              cx="200"
-              cy="200"
-              r="172"
+        {/* Interactive Cursor-Following Warm Sunlit Spotlight */}
+        <div
+          className="hidden md:block absolute inset-0 transition-opacity duration-300"
+          style={{
+            background:
+              "radial-gradient(540px circle at var(--hx, 68%) var(--hy, 38%), rgba(250, 204, 21, 0.16), transparent 68%)",
+          }}
+        />
+
+        {/* Multi-Depth Animated Operations Network Arcs & Hub Beacons */}
+        <div
+          ref={networkRef}
+          style={{ transition: "transform 420ms cubic-bezier(0.22, 1, 0.36, 1)" }}
+          className="hidden md:block absolute inset-0"
+        >
+          <svg
+            viewBox="0 0 1200 620"
+            preserveAspectRatio="xMidYMid slice"
+            className="h-full w-full opacity-75"
+          >
+            {/* Animated dashed operational routes across hubs */}
+            <motion.path
+              d="M 650 320 Q 790 190 955 250"
               fill="none"
-              stroke="url(#orbitGold)"
-              strokeWidth="1.2"
+              stroke="rgba(245, 158, 11, 0.36)"
+              strokeWidth="1.6"
               strokeDasharray="6 8"
+              animate={{ strokeDashoffset: [0, -56] }}
+              transition={{ duration: 4.5, repeat: Infinity, ease: "linear" }}
             />
-            <circle
-              cx="200"
-              cy="200"
-              r="122"
+            <motion.path
+              d="M 590 250 Q 750 140 900 290"
               fill="none"
-              stroke="rgba(245, 158, 11, 0.22)"
-              strokeWidth="1"
+              stroke="rgba(16, 185, 129, 0.32)"
+              strokeWidth="1.4"
+              strokeDasharray="5 9"
+              animate={{ strokeDashoffset: [0, 56] }}
+              transition={{ duration: 5.5, repeat: Infinity, ease: "linear" }}
             />
-            <circle cx="372" cy="200" r="4" fill="#f59e0b" />
-            <circle cx="94" cy="139" r="3.5" fill="#10b981" />
+            <motion.path
+              d="M 760 365 Q 920 275 1070 330"
+              fill="none"
+              stroke="rgba(245, 158, 11, 0.28)"
+              strokeWidth="1.4"
+              strokeDasharray="4 8"
+              animate={{ strokeDashoffset: [0, -48] }}
+              transition={{ duration: 5, repeat: Infinity, ease: "linear" }}
+            />
+
+            {/* Pulsing Logistics / Ops Hub Beacons */}
+            {[
+              { cx: 650, cy: 320, color: "#10b981", delay: 0 },
+              { cx: 795, cy: 232, color: "#f59e0b", delay: 0.7 },
+              { cx: 955, cy: 250, color: "#10b981", delay: 1.4 },
+              { cx: 1070, cy: 330, color: "#f59e0b", delay: 2.1 },
+            ].map((hub, idx) => (
+              <g key={`hub-${idx}`}>
+                <motion.circle
+                  cx={hub.cx}
+                  cy={hub.cy}
+                  r="14"
+                  fill="none"
+                  stroke={hub.color}
+                  strokeWidth="1.2"
+                  style={{ transformOrigin: `${hub.cx}px ${hub.cy}px` }}
+                  animate={{ scale: [0.4, 1.8], opacity: [0.75, 0] }}
+                  transition={{
+                    duration: 2.8,
+                    delay: hub.delay,
+                    repeat: Infinity,
+                    ease: "easeOut",
+                  }}
+                />
+                <circle cx={hub.cx} cy={hub.cy} r="3.5" fill={hub.color} fillOpacity="0.8" />
+              </g>
+            ))}
           </svg>
         </div>
+
+        {/* Soft Ambient Light Breathing & Seamless Edge Blending */}
+        <div className="animate-hero-drift-a absolute -top-20 right-[6%] h-80 w-80 rounded-full bg-amber-300/18 blur-3xl" />
+        <div className="animate-hero-drift-b absolute -bottom-16 left-[4%] h-72 w-72 rounded-full bg-emerald-300/15 blur-3xl" />
+        <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-white/75 to-transparent" />
       </div>
 
       <div className="relative z-10 mx-auto max-w-6xl">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           {/* Left Column: Cinematic Word-by-Word Typography & Magnetic CTAs */}
           <div className="hero-parallax-text lg:col-span-7 space-y-5">
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
-              transition={{ duration: 0.45, ease: EASE_OUT_QUART }}
-              className="inline-flex items-center gap-2.5 rounded-full border border-emerald-200 bg-emerald-50/90 px-3.5 py-1.5 text-xs font-semibold text-emerald-700"
-            >
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
-              </span>
-              <span>{personal.availability}</span>
-            </motion.div>
-
-            <div className="space-y-3">
-              <motion.p
-                initial={{ opacity: 0, x: -12 }}
-                animate={ready ? { opacity: 1, x: 0 } : { opacity: 0, x: -12 }}
-                transition={{ duration: 0.45, delay: 0.06, ease: EASE_OUT_QUART }}
-                className="text-xs font-bold uppercase tracking-[0.16em] text-amber-700"
-              >
-                {personal.taglineBadge}
-              </motion.p>
+            <div>
               <h1 className="font-heading text-4xl sm:text-5xl lg:text-[3.4rem] font-extrabold tracking-tight leading-[1.08] text-slate-900">
                 <SplitWordReveal
                   text={personal.heroHeadlineStart}
@@ -291,7 +297,7 @@ export default function Hero({ ready = true }) {
               <MagneticAction
                 href={personal.resumeUrl}
                 strength={0.18}
-                className="inline-flex items-center gap-2 rounded-xl border border-stone-200 bg-white px-6 py-3.5 text-sm sm:text-base font-semibold text-slate-800 shadow-xs hover:border-amber-300 hover:bg-amber-50/50"
+                className="inline-flex items-center gap-2 rounded-xl border border-stone-200 bg-white px-5 py-3.5 text-sm sm:text-base font-semibold text-slate-800 shadow-xs hover:border-amber-300 hover:bg-amber-50/50"
               >
                 <Download className="relative z-10 h-4 w-4 text-emerald-600" />
                 <span className="relative z-10">Request Resume</span>
@@ -321,9 +327,10 @@ export default function Hero({ ready = true }) {
                       delay: 0.38 + idx * 0.06,
                       ease: EASE_OUT_QUART,
                     }}
-                    className={`positive-card rounded-xl border-t-4 ${
+                    whileHover={{ y: -3, scale: 1.02 }}
+                    className={`positive-card positive-card-hover rounded-xl border-t-4 ${
                       topColors[idx % topColors.length]
-                    } px-4 py-3.5`}
+                    } px-4 py-3.5 cursor-default`}
                   >
                     <div className="tabular-nums font-heading text-2xl font-extrabold text-slate-900">
                       {stat.value}
@@ -337,17 +344,74 @@ export default function Hero({ ready = true }) {
             </div>
           </div>
 
-          {/* Right Column: Clip-Path Revealed 3D Tilt Operations Scorecard */}
-          <motion.div
-            initial={{ opacity: 0, y: 24, clipPath: "inset(8% 0% 8% 0% round 16px)" }}
-            animate={
-              ready
-                ? { opacity: 1, y: 0, clipPath: "inset(0% 0% 0% 0% round 16px)" }
-                : { opacity: 0, y: 24, clipPath: "inset(8% 0% 8% 0% round 16px)" }
-            }
-            transition={{ duration: 0.65, delay: 0.2, ease: EASE_OUT_QUART }}
-            className="hero-parallax-card lg:col-span-5"
-          >
+          {/* Right Column: Operations Scorecard + Movable Draggable KPI Chips */}
+          <div className="hero-parallax-card lg:col-span-5 relative">
+            {/* Draggable Floating Chip 1 (Top-Right) */}
+            <motion.div
+              drag
+              dragConstraints={heroRef}
+              dragElastic={0.18}
+              whileHover={{ scale: 1.05 }}
+              whileDrag={{ scale: 1.08, boxShadow: "0 18px 36px -8px rgba(16, 185, 129, 0.25)" }}
+              initial={{ opacity: 0, y: 12 }}
+              animate={
+                ready
+                  ? { opacity: 1, y: [0, -5, 0] }
+                  : { opacity: 0, y: 12 }
+              }
+              transition={{
+                opacity: { duration: 0.5, delay: 0.55 },
+                y: { duration: 4.2, repeat: Infinity, ease: "easeInOut", delay: 0.6 },
+              }}
+              title="Drag to move"
+              className="hidden lg:flex absolute -top-4 -right-3 z-20 items-center gap-2 rounded-full bg-white/95 backdrop-blur-sm border border-emerald-200 px-3.5 py-1.5 shadow-lg shadow-emerald-500/10 cursor-grab active:cursor-grabbing select-none"
+            >
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+              </span>
+              <span className="tabular-nums text-xs font-bold text-slate-900">
+                99.2% SLA Live
+              </span>
+              <GripHorizontal className="h-3.5 w-3.5 text-slate-400" />
+            </motion.div>
+
+            {/* Draggable Floating Chip 2 (Bottom-Left) */}
+            <motion.div
+              drag
+              dragConstraints={heroRef}
+              dragElastic={0.18}
+              whileHover={{ scale: 1.05 }}
+              whileDrag={{ scale: 1.08, boxShadow: "0 18px 36px -8px rgba(245, 158, 11, 0.28)" }}
+              initial={{ opacity: 0, y: 12 }}
+              animate={
+                ready
+                  ? { opacity: 1, y: [0, 5, 0] }
+                  : { opacity: 0, y: 12 }
+              }
+              transition={{
+                opacity: { duration: 0.5, delay: 0.7 },
+                y: { duration: 4.8, repeat: Infinity, ease: "easeInOut", delay: 0.9 },
+              }}
+              title="Drag to move"
+              className="hidden lg:flex absolute -bottom-4 -left-4 z-20 items-center gap-2 rounded-full bg-white/95 backdrop-blur-sm border border-amber-300 px-3.5 py-1.5 shadow-lg shadow-amber-500/15 cursor-grab active:cursor-grabbing select-none"
+            >
+              <Zap className="h-3.5 w-3.5 text-amber-600" />
+              <span className="tabular-nums text-xs font-bold text-slate-900">
+                34% Faster TAT
+              </span>
+              <GripHorizontal className="h-3.5 w-3.5 text-slate-400" />
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 24, clipPath: "inset(8% 0% 8% 0% round 16px)" }}
+              animate={
+                ready
+                  ? { opacity: 1, y: 0, clipPath: "inset(0% 0% 0% 0% round 16px)" }
+                  : { opacity: 0, y: 24, clipPath: "inset(8% 0% 8% 0% round 16px)" }
+              }
+              transition={{ duration: 0.65, delay: 0.2, ease: EASE_OUT_QUART }}
+            >
             <TiltSpotlightCard
               maxTilt={3.5}
               spotlightColor="rgba(250, 204, 21, 0.16)"
@@ -481,7 +545,8 @@ export default function Hero({ ready = true }) {
                 </div>
               </div>
             </TiltSpotlightCard>
-          </motion.div>
+            </motion.div>
+          </div>
         </div>
       </div>
     </section>
