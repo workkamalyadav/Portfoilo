@@ -107,14 +107,13 @@ export default function WorkSection() {
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         gsap.from(".work-header-reveal", {
-          clipPath: "inset(0 0 100% 0)",
-          y: 20,
+          y: 14,
           autoAlpha: 0,
-          duration: 0.7,
+          duration: 0.38,
           ease: "power3.out",
           scrollTrigger: {
             trigger: sectionRef.current,
-            start: "top 80%",
+            start: "top 95%",
             once: true,
           },
         });
@@ -236,7 +235,7 @@ export default function WorkSection() {
         </div>
 
         {/* Adaptive Smart Initiative Cards Grid */}
-        <motion.div layout className="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           <AnimatePresence mode="popLayout">
             {filtered.map((item, idx) => {
               const style =
@@ -246,13 +245,12 @@ export default function WorkSection() {
               return (
                 <motion.div
                   key={item.id}
-                  layout="position"
-                  initial={{ opacity: 0, y: 16, scale: 0.985 }}
+                  initial={{ opacity: 0, y: 12, scale: 0.985 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.97 }}
                   transition={{
-                    duration: 0.34,
-                    delay: Math.min(idx, 3) * 0.04,
+                    duration: 0.2,
+                    delay: Math.min(idx, 3) * 0.025,
                     ease: EASE_OUT_QUART,
                   }}
                   className={isSingleResult ? "md:col-span-2" : ""}
@@ -344,7 +342,7 @@ export default function WorkSection() {
               );
             })}
           </AnimatePresence>
-        </motion.div>
+        </div>
       </ScrollSectionReveal>
 
       {/* Slide-Over Executive Case Dossier Drawer */}

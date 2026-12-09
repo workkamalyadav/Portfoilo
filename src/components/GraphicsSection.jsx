@@ -157,22 +157,17 @@ export default function GraphicsSection() {
         </motion.div>
 
         {/* Responsive 3-Column Showcase Grid */}
-        <motion.div
-          layout
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
-        >
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           <AnimatePresence mode="popLayout">
             {filtered.map((item, idx) => (
               <motion.div
                 key={item.id}
-                layout="position"
-                initial={{ opacity: 0, y: 16, scale: 0.985 }}
-                whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.96 }}
-                viewport={VIEWPORT_ONCE}
+                initial={{ opacity: 0, y: 10, scale: 0.985 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.97 }}
                 transition={{
-                  duration: 0.38,
-                  delay: Math.min(idx, 5) * 0.045,
+                  duration: 0.18,
+                  delay: Math.min(idx, 5) * 0.02,
                   ease: EASE_OUT_QUART,
                 }}
               >
@@ -240,7 +235,7 @@ export default function GraphicsSection() {
               </motion.div>
             ))}
           </AnimatePresence>
-        </motion.div>
+        </div>
       </ScrollSectionReveal>
 
       {/* Lightbox Inspection Modal */}

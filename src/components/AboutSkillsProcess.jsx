@@ -11,6 +11,8 @@ import {
   Users,
   CheckCircle2,
   ChevronRight,
+  ExternalLink,
+  ShieldCheck,
 } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import gsap from "gsap";
@@ -64,7 +66,7 @@ const phaseColors = [
   "bg-sky-50 text-sky-800 border-sky-200",
 ];
 
-export default function AboutSkillsProcess() {
+export default function AboutSkillsProcess({ onOpenAdityaCenter }) {
   const {
     personal,
     experience,
@@ -111,14 +113,14 @@ export default function AboutSkillsProcess() {
         );
 
         gsap.from(".career-milestone", {
-          y: 14,
+          y: 10,
           autoAlpha: 0,
-          duration: 0.55,
-          stagger: 0.14,
+          duration: 0.34,
+          stagger: 0.05,
           ease: "power3.out",
           scrollTrigger: {
             trigger: ".career-timeline-list",
-            start: "top 80%",
+            start: "top 95%",
             once: true,
           },
         });
@@ -161,7 +163,7 @@ export default function AboutSkillsProcess() {
           scrollTrigger: {
             trigger: processPinRef.current,
             pin: true,
-            scrub: 0.8,
+            scrub: 0.35,
             start: "top top+=60",
             end: () => `+=${Math.max(320, getDistance())}`,
             invalidateOnRefresh: true,
@@ -251,7 +253,7 @@ export default function AboutSkillsProcess() {
                   Career Timeline
                 </span>
                 <span className="text-xs font-semibold text-slate-500">
-                  2019 — Present
+                  Career Progression
                 </span>
               </div>
 
@@ -338,10 +340,10 @@ export default function AboutSkillsProcess() {
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeRole.period}
-                  initial={{ opacity: 0, y: 10 }}
+                  initial={{ opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -8 }}
-                  transition={{ duration: 0.24, ease: EASE_OUT_QUART }}
+                  exit={{ opacity: 0, y: -6 }}
+                  transition={{ duration: 0.15, ease: EASE_OUT_QUART }}
                   className="h-full flex flex-col justify-between gap-5"
                 >
                   <div className="space-y-4">
@@ -410,6 +412,40 @@ export default function AboutSkillsProcess() {
                         ))}
                       </ul>
                     </div>
+                    {/* Verified Registration & Live Public Links */}
+                    {activeRole.verification && (
+                      <div className="rounded-xl border border-emerald-200/85 bg-emerald-50/55 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+                        <div className="inline-flex items-center gap-2 text-xs font-bold text-emerald-900 tabular-nums">
+                          <ShieldCheck className="h-4 w-4 text-emerald-600 shrink-0" />
+                          <span>{activeRole.verification.credentialLabel}</span>
+                        </div>
+
+                        <div className="flex flex-wrap items-center gap-2">
+                          {activeRole.verification.detailRoute && onOpenAdityaCenter && (
+                            <button
+                              type="button"
+                              onClick={onOpenAdityaCenter}
+                              className="inline-flex items-center gap-1 rounded-lg bg-gradient-to-r from-yellow-400 to-amber-500 px-3 py-1 text-[11px] font-bold text-slate-950 shadow-2xs hover:brightness-105 transition-all cursor-pointer"
+                            >
+                              <span>View Full Page</span>
+                              <ChevronRight className="h-3.5 w-3.5" />
+                            </button>
+                          )}
+                          {activeRole.verification.links.map((ext) => (
+                            <a
+                              key={ext.label}
+                              href={ext.url}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="inline-flex items-center gap-1 rounded-lg border border-amber-300/80 bg-white px-2.5 py-1 text-[11px] font-bold text-amber-900 hover:bg-amber-50 transition-colors"
+                            >
+                              <span>{ext.label}</span>
+                              <ExternalLink className="h-3 w-3 text-amber-600" />
+                            </a>
+                          ))}
+                        </div>
+                      </div>
+                    )}
                   </div>
 
                   {/* Focus Tags Footer */}
@@ -571,19 +607,15 @@ export default function AboutSkillsProcess() {
               </div>
             </div>
 
-            <motion.div
-              layout
-              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"
-            >
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
               <AnimatePresence mode="popLayout">
                 {filteredTools.map((tool) => (
                   <motion.div
                     key={tool.name}
-                    layout="position"
                     initial={{ opacity: 0, scale: 0.96 }}
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0, scale: 0.96 }}
-                    transition={{ duration: 0.25, ease: EASE_OUT_QUART }}
+                    transition={{ duration: 0.16, ease: EASE_OUT_QUART }}
                     className="group rounded-xl border border-stone-200/80 bg-stone-50/60 p-3.5 flex items-start gap-3 hover:bg-white hover:border-amber-300/80 transition-colors"
                   >
                     <span
@@ -608,7 +640,7 @@ export default function AboutSkillsProcess() {
                   </motion.div>
                 ))}
               </AnimatePresence>
-            </motion.div>
+            </div>
           </motion.div>
         </ScrollSectionReveal>
       </section>

@@ -22,7 +22,7 @@ export default function PageLoader({ isVisible, onFinish }) {
 
     const timer = setTimeout(() => {
       onFinish?.();
-    }, 1050);
+    }, 480);
 
     return () => clearTimeout(timer);
   }, [isVisible, onFinish]);
@@ -36,7 +36,7 @@ export default function PageLoader({ isVisible, onFinish }) {
           animate={{ clipPath: "inset(0% 0% 0% 0%)" }}
           exit={{
             clipPath: "inset(0% 0% 100% 0%)",
-            transition: { duration: 0.46, ease: [0.76, 0, 0.24, 1] },
+            transition: { duration: 0.28, ease: [0.76, 0, 0.24, 1] },
           }}
           className="fixed inset-0 z-[90] flex flex-col items-center justify-center bg-[#FFFDF5] px-4 select-none overflow-hidden"
           style={{
@@ -69,8 +69,8 @@ export default function PageLoader({ isVisible, onFinish }) {
                 initial={{ clipPath: "inset(100% 0% 0% 0%)" }}
                 animate={{ clipPath: "inset(0% 0% 0% 0%)" }}
                 transition={{
-                  duration: 0.9,
-                  delay: 0.08,
+                  duration: 0.42,
+                  delay: 0.03,
                   ease: [0.22, 1, 0.36, 1],
                 }}
                 className="font-loader absolute inset-0 block px-4 py-3 text-6xl sm:text-8xl md:text-9xl font-bold leading-[1.15] text-slate-900"
@@ -87,7 +87,7 @@ export default function PageLoader({ isVisible, onFinish }) {
               <motion.div
                 initial={{ scaleX: 0 }}
                 animate={{ scaleX: 1 }}
-                transition={{ duration: 0.88, delay: 0.08, ease: EASE_OUT_QUART }}
+                transition={{ duration: 0.4, delay: 0.03, ease: EASE_OUT_QUART }}
                 className="h-full w-full origin-left rounded-full bg-gradient-to-r from-yellow-400 via-amber-500 to-emerald-500"
               />
             </div>

@@ -166,6 +166,8 @@ export default function Hero({ ready = true }) {
           <img
             src="/hero-bg.jpg"
             alt=""
+            fetchPriority="high"
+            decoding="async"
             className="h-full w-full object-cover object-right sm:object-center opacity-95 select-none"
           />
         </div>
@@ -249,9 +251,21 @@ export default function Hero({ ready = true }) {
           </svg>
         </div>
 
-        {/* Soft Ambient Light Breathing & Seamless Edge Blending */}
-        <div className="animate-hero-drift-a absolute -top-20 right-[6%] h-80 w-80 rounded-full bg-amber-300/18 blur-3xl" />
-        <div className="animate-hero-drift-b absolute -bottom-16 left-[4%] h-72 w-72 rounded-full bg-emerald-300/15 blur-3xl" />
+        {/* Soft Ambient Light Breathing & Seamless Edge Blending (Zero blur-filter repaint overhead) */}
+        <div
+          className="animate-hero-drift-a absolute -top-20 right-[4%] h-96 w-96 rounded-full"
+          style={{
+            background:
+              "radial-gradient(circle, rgba(252, 211, 77, 0.22) 0%, transparent 70%)",
+          }}
+        />
+        <div
+          className="animate-hero-drift-b absolute -bottom-16 left-[2%] h-80 w-80 rounded-full"
+          style={{
+            background:
+              "radial-gradient(circle, rgba(110, 231, 183, 0.18) 0%, transparent 70%)",
+          }}
+        />
         <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-white/75 to-transparent" />
       </div>
 
@@ -271,9 +285,9 @@ export default function Hero({ ready = true }) {
             </div>
 
             <motion.p
-              initial={{ opacity: 0, y: 14 }}
-              animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
-              transition={{ duration: 0.5, delay: 0.28, ease: EASE_OUT_QUART }}
+              initial={{ opacity: 0, y: 12 }}
+              animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
+              transition={{ duration: 0.36, delay: 0.12, ease: EASE_OUT_QUART }}
               className="max-w-xl text-base sm:text-lg text-slate-600 leading-relaxed"
             >
               {personal.heroSubheadline}
@@ -281,9 +295,9 @@ export default function Hero({ ready = true }) {
 
             {/* Primary Magnetic Actions */}
             <motion.div
-              initial={{ opacity: 0, y: 14 }}
-              animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
-              transition={{ duration: 0.5, delay: 0.34, ease: EASE_OUT_QUART }}
+              initial={{ opacity: 0, y: 12 }}
+              animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
+              transition={{ duration: 0.36, delay: 0.16, ease: EASE_OUT_QUART }}
               className="flex flex-wrap items-center gap-3.5 pt-1"
             >
               <MagneticAction
@@ -323,8 +337,8 @@ export default function Hero({ ready = true }) {
                         : { opacity: 0, y: 16, clipPath: "inset(0 0 100% 0)" }
                     }
                     transition={{
-                      duration: 0.5,
-                      delay: 0.38 + idx * 0.06,
+                      duration: 0.34,
+                      delay: 0.18 + idx * 0.035,
                       ease: EASE_OUT_QUART,
                     }}
                     whileHover={{ y: -3, scale: 1.02 }}
@@ -360,8 +374,8 @@ export default function Hero({ ready = true }) {
                   : { opacity: 0, y: 12 }
               }
               transition={{
-                opacity: { duration: 0.5, delay: 0.55 },
-                y: { duration: 4.2, repeat: Infinity, ease: "easeInOut", delay: 0.6 },
+                opacity: { duration: 0.35, delay: 0.28 },
+                y: { duration: 4.2, repeat: Infinity, ease: "easeInOut", delay: 0.3 },
               }}
               title="Drag to move"
               className="hidden lg:flex absolute -top-4 -right-3 z-20 items-center gap-2 rounded-full bg-white/95 backdrop-blur-sm border border-emerald-200 px-3.5 py-1.5 shadow-lg shadow-emerald-500/10 cursor-grab active:cursor-grabbing select-none"
@@ -390,8 +404,8 @@ export default function Hero({ ready = true }) {
                   : { opacity: 0, y: 12 }
               }
               transition={{
-                opacity: { duration: 0.5, delay: 0.7 },
-                y: { duration: 4.8, repeat: Infinity, ease: "easeInOut", delay: 0.9 },
+                opacity: { duration: 0.35, delay: 0.34 },
+                y: { duration: 4.8, repeat: Infinity, ease: "easeInOut", delay: 0.45 },
               }}
               title="Drag to move"
               className="hidden lg:flex absolute -bottom-4 -left-4 z-20 items-center gap-2 rounded-full bg-white/95 backdrop-blur-sm border border-amber-300 px-3.5 py-1.5 shadow-lg shadow-amber-500/15 cursor-grab active:cursor-grabbing select-none"
@@ -404,13 +418,9 @@ export default function Hero({ ready = true }) {
             </motion.div>
 
             <motion.div
-              initial={{ opacity: 0, y: 24, clipPath: "inset(8% 0% 8% 0% round 16px)" }}
-              animate={
-                ready
-                  ? { opacity: 1, y: 0, clipPath: "inset(0% 0% 0% 0% round 16px)" }
-                  : { opacity: 0, y: 24, clipPath: "inset(8% 0% 8% 0% round 16px)" }
-              }
-              transition={{ duration: 0.65, delay: 0.2, ease: EASE_OUT_QUART }}
+              initial={{ opacity: 0, y: 16 }}
+              animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+              transition={{ duration: 0.42, delay: 0.08, ease: EASE_OUT_QUART }}
             >
             <TiltSpotlightCard
               maxTilt={3.5}

@@ -12,24 +12,27 @@ import GraphicsSection from "./components/GraphicsSection";
 import ContactFooter from "./components/ContactFooter";
 
 const FlipbookPage = lazy(() => import("./components/FlipbookPage"));
+const AdityaCenterPage = lazy(() => import("./components/AdityaCenterPage"));
+
+function getViewFromHash() {
+  if (typeof window === "undefined") return "home";
+  if (window.location.hash === "#/flipbook") return "flipbook";
+  if (window.location.hash === "#/aditya-skill-center") return "aditya-center";
+  return "home";
+}
 
 export default function App() {
-  const [view, setView] = useState(() =>
-    typeof window !== "undefined" && window.location.hash === "#/flipbook"
-      ? "flipbook"
-      : "home"
-  );
+  const [view, setView] = useState(getViewFromHash);
 
   const [loading, setLoading] = useState(() => {
     if (typeof window === "undefined") return false;
-    if (window.location.hash === "#/flipbook") return false;
+    if (getViewFromHash() !== "home") return false;
     return !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   });
 
   useEffect(() => {
     const onHashChange = () => {
-      const isFlipbook = window.location.hash === "#/flipbook";
-      setView(isFlipbook ? "flipbook" : "home");
+      setView(getViewFromHash());
       window.scrollTo(0, 0);
     };
     window.addEventListener("hashchange", onHashChange);
@@ -42,7 +45,13 @@ export default function App() {
     window.scrollTo(0, 0);
   }, []);
 
-  const closeFlipbook = useCallback(() => {
+  const openAdityaCenter = useCallback(() => {
+    window.location.hash = "#/aditya-skill-center";
+    setView("aditya-center");
+    window.scrollTo(0, 0);
+  }, []);
+
+  const closeSubpage = useCallback(() => {
     window.location.hash = "";
     setView("home");
     window.scrollTo(0, 0);
@@ -62,7 +71,17 @@ export default function App() {
             </div>
           }
         >
-          <FlipbookPage onBack={closeFlipbook} />
+          <FlipbookPage onBack={closeSubpage} />
+        </Suspense>
+      ) : view === "aditya-center" ? (
+        <Suspense
+          fallback={
+            <div className="min-h-screen sunlit-hero-bg flex items-center justify-center text-sm font-semibold text-slate-600">
+              Loading Aditya Skill Development Center...
+            </div>
+          }
+        >
+          <AdityaCenterPage onBack={closeSubpage} />
         </Suspense>
       ) : (
         <LenisProvider>
@@ -74,7 +93,7 @@ export default function App() {
               <SectionBridge tone="amber" />
               <WorkSection />
               <SectionBridge tone="emerald" />
-              <AboutSkillsProcess />
+              <AboutSkillsProcess onOpenAdityaCenter={openAdityaCenter} />
               <SectionBridge tone="amber" />
               <GallerySection />
               <SectionBridge tone="emerald" />

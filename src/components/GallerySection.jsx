@@ -151,11 +151,12 @@ export default function GallerySection() {
                   key={currentPhoto.id}
                   src={currentPhoto.image}
                   alt={currentPhoto.title}
-                  initial={{ opacity: 0, scale: 1.03 }}
+                  decoding="async"
+                  initial={{ opacity: 0, scale: 1.015 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0 }}
-                  transition={{ duration: 0.35, ease: EASE_OUT_QUART }}
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  transition={{ duration: 0.16, ease: EASE_OUT_QUART }}
+                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                 />
               </AnimatePresence>
 
@@ -214,10 +215,10 @@ export default function GallerySection() {
               <AnimatePresence mode="wait">
                 <motion.div
                   key={`caption-${currentPhoto.id}`}
-                  initial={{ opacity: 0, y: 6 }}
+                  initial={{ opacity: 0, y: 4 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -4 }}
-                  transition={{ duration: 0.22, ease: EASE_OUT_QUART }}
+                  exit={{ opacity: 0, y: -3 }}
+                  transition={{ duration: 0.15, ease: EASE_OUT_QUART }}
                   className="space-y-1.5"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
@@ -275,8 +276,8 @@ export default function GallerySection() {
                       <img
                         src={item.image}
                         alt={item.title}
-                        loading="lazy"
-                        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                        decoding="async"
+                        className="h-full w-full object-cover transition-transform duration-200 group-hover:scale-105"
                       />
                     </div>
 

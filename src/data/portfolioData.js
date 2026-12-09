@@ -306,24 +306,44 @@ export const portfolioData = {
       focusTags: ["Shift Planning", "SOP Rollout", "Onboarding", "Team Coaching"],
     },
     {
-      period: "2019 — 2021",
+      period: "Est. May 2017 · Foundation",
       isCurrent: false,
-      role: "Senior Operations Executive / Team Lead",
-      company: "Apex Supply Solutions",
-      location: "Noida",
+      role: "Skill Development & Operations",
+      company: "Aditya Skill Development Center",
+      location: "Govindgarh, Ajmer, Rajasthan",
       roleSummary:
-        "Supervised daily floor allocations, client escalation resolution, and weekly inventory & partner audits for enterprise accounts.",
+        "Started my career in skill development, community empowerment, and operations — turning early PMKVY registration hurdles into a sustainable hub through PMGDISHA (~3,000 citizens trained), CSC public services, free Classes 1–10 coaching, and live web/Google presence.",
       metrics: [
-        { label: "Team Led", value: "15 Staff" },
-        { label: "Shrinkage Drop", value: "4.6% → 0.9%" },
-        { label: "Account Tier", value: "Enterprise" },
+        { label: "Citizens Trained", value: "~3,000" },
+        { label: "Gov Initiatives", value: "PMGDISHA · CSC" },
+        { label: "CSC Center ID", value: "112225540019" },
       ],
       highlights: [
-        "Supervised daily floor allocations, client escalation resolution, and weekly partner scorecards.",
-        "Introduced blind inventory cycle counts that brought shrinkage down from 4.6% to 0.9%.",
-        "Maintained weekly SLA reporting cadence for key B2B enterprise client accounts.",
+        "Established center operations near Bus Stand, Govindgarh (Ajmer 305201) and drove local marketing for PMKVY (NSDC), attracting 500+ applications within 10–15 days.",
+        "Initiated PMGDISHA across nearby villages to sustain center operations, training ~3,000 individuals in essential digital literacy.",
+        "Operated registered Common Service Centre (CSC ID: 112225540019, est. 01/05/2017) alongside free Classes 1–10 academic & spoken communication coaching.",
+        "Built and maintained the center's live digital presence, including its Wix-based website, Google Business Profile, and Justdial listing.",
       ],
-      focusTags: ["Floor Execution", "Escalation Mgmt", "Inventory Audits"],
+      verification: {
+        credentialLabel: "CSC Center ID: 112225540019 · Reg. 01/05/2017",
+        detailRoute: "#/aditya-skill-center",
+        links: [
+          {
+            label: "Google Business Profile",
+            url: "https://share.google/7JgXiukChbeaceh30",
+          },
+          {
+            label: "Justdial Listing",
+            url: "https://www.justdial.com/Ajmer/Aaditya-Skill-Center-Near-Rajeev-Gandhi-School-Govind-Garh/9999PX145-X145-170603184626-V1E2_BZDET",
+          },
+        ],
+      },
+      focusTags: [
+        "Center Operations",
+        "PMGDISHA & CSC",
+        "Classes 1–10 Coaching",
+        "Wix · GMB · Justdial",
+      ],
     },
   ],
 

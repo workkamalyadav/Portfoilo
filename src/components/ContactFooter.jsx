@@ -45,10 +45,10 @@ export default function ContactFooter() {
       >
         <ScrollSectionReveal className="mx-auto max-w-6xl">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={VIEWPORT_ONCE}
-            transition={{ duration: 0.5, ease: EASE_OUT_QUART }}
+            transition={{ duration: 0.32, ease: EASE_OUT_QUART }}
             className="positive-card rounded-2xl p-6 sm:p-8 lg:p-10"
           >
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
@@ -187,10 +187,10 @@ export default function ContactFooter() {
                   ) : (
                     <motion.form
                       key="contact-form"
-                      initial={{ opacity: 0, y: 8 }}
+                      initial={{ opacity: 0, y: 6 }}
                       animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -8 }}
-                      transition={{ duration: 0.22, ease: EASE_OUT_QUART }}
+                      exit={{ opacity: 0, y: -6 }}
+                      transition={{ duration: 0.16, ease: EASE_OUT_QUART }}
                       onSubmit={handleSubmit}
                       className="h-full flex flex-col justify-between rounded-2xl bg-stone-50/70 border border-stone-200/80 p-6 sm:p-7 space-y-4"
                     >
@@ -326,6 +326,7 @@ export default function ContactFooter() {
                 { label: "Approach", href: "#process" },
                 { label: "Gallery", href: "#gallery" },
                 { label: "Graphics", href: "#graphics" },
+                { label: "Aditya Skill Center", href: "#/aditya-skill-center" },
                 { label: "PDF Flipbook", href: "#/flipbook" },
                 { label: "Contact", href: "#contact" },
               ].map((link) => (

@@ -10,16 +10,17 @@ export const EASE_OUT_QUART = [0.22, 1, 0.36, 1];
 
 export const SPRING_TAB = {
   type: "spring",
-  stiffness: 420,
-  damping: 32,
+  stiffness: 540,
+  damping: 36,
+  mass: 0.8,
 };
 
 export const VIEWPORT_ONCE = {
   once: true,
-  amount: 0.16,
+  amount: "some",
 };
 
-export const staggerContainer = (stagger = 0.06, delay = 0.04) => ({
+export const staggerContainer = (stagger = 0.035, delay = 0) => ({
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
@@ -31,12 +32,12 @@ export const staggerContainer = (stagger = 0.06, delay = 0.04) => ({
 });
 
 export const fadeUpItem = {
-  hidden: { opacity: 0, y: 16 },
+  hidden: { opacity: 0, y: 12 },
   visible: {
     opacity: 1,
     y: 0,
     transition: {
-      duration: 0.45,
+      duration: 0.3,
       ease: EASE_OUT_QUART,
     },
   },

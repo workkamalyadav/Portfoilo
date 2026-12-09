@@ -6,9 +6,9 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
 const LenisContext = createContext({
-  scrollTo: () => {},
-  stop: () => {},
-  start: () => {},
+  scrollTo: () => { },
+  stop: () => { },
+  start: () => { },
 });
 
 export function useLenis() {
@@ -29,10 +29,11 @@ export function LenisProvider({ children }) {
     if (prefersReduced) return;
 
     const lenis = new Lenis({
-      duration: 1.12,
+      duration: 0.65,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
-      touchMultiplier: 1.4,
+      wheelMultiplier: 1.05,
+      touchMultiplier: 1.5,
     });
     lenisRef.current = lenis;
 
@@ -54,7 +55,7 @@ export function LenisProvider({ children }) {
       const target = document.querySelector(hash);
       if (!target) return;
       e.preventDefault();
-      lenis.scrollTo(target, { offset: -60, duration: 1.1 });
+      lenis.scrollTo(target, { offset: -60, duration: 0.55 });
     };
 
     document.addEventListener("click", handleAnchorClick);

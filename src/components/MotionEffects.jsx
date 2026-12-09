@@ -93,8 +93,9 @@ export function TiltSpotlightCard({
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       style={{
-        transition: "transform 320ms cubic-bezier(0.22, 1, 0.36, 1)",
+        transition: "transform 200ms cubic-bezier(0.22, 1, 0.36, 1)",
         transformStyle: "preserve-3d",
+        willChange: "transform",
       }}
       className={`group relative overflow-hidden ${className}`}
       {...props}
@@ -137,8 +138,8 @@ export function SplitWordReveal({
             initial={{ y: "105%", opacity: 0 }}
             animate={ready ? { y: "0%", opacity: 1 } : { y: "105%", opacity: 0 }}
             transition={{
-              duration: 0.62,
-              delay: 0.06 + idx * 0.045,
+              duration: 0.42,
+              delay: 0.02 + idx * 0.025,
               ease: EASE_OUT_QUART,
             }}
           >
@@ -156,8 +157,8 @@ export function SplitWordReveal({
             initial={{ y: "110%", opacity: 0 }}
             animate={ready ? { y: "0%", opacity: 1 } : { y: "110%", opacity: 0 }}
             transition={{
-              duration: 0.68,
-              delay: 0.06 + (words.length + idx) * 0.05,
+              duration: 0.45,
+              delay: 0.02 + (words.length + idx) * 0.028,
               ease: EASE_OUT_QUART,
             }}
           >
@@ -228,12 +229,12 @@ export function ScrollSectionReveal({ children, className = "" }) {
 
   const { scrollYProgress } = useScroll({
     target: ref,
-    offset: ["start 96%", "start 55%"],
+    offset: ["start 98%", "start 78%"],
   });
 
-  const y = useTransform(scrollYProgress, [0, 1], [24, 0]);
-  const scale = useTransform(scrollYProgress, [0, 1], [0.985, 1]);
-  const opacity = useTransform(scrollYProgress, [0, 1], [0.68, 1]);
+  const y = useTransform(scrollYProgress, [0, 1], [12, 0]);
+  const scale = useTransform(scrollYProgress, [0, 1], [0.992, 1]);
+  const opacity = useTransform(scrollYProgress, [0, 1], [0.9, 1]);
 
   return (
     <motion.div
